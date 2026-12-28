@@ -1,0 +1,85 @@
+# Toshiba IoLIFE appliance protocol notes
+
+Community notes on reading **Toshiba Lifestyle IoLIFE** appliances (Japan): washers, air
+conditioners, fridges, ovens and rice cookers. The goal is to let Home Assistant and other
+tools read them.
+
+Unofficial; not affiliated with Toshiba Lifestyle or Midea. All names and trademarks belong to
+their owners. This repository contains no Toshiba code and no app files. The specs are our own
+description of the data format, worked out by analysing the decoders inside the IoLIFE app
+([how the specs were made](docs/how-the-specs-were-made.md)).
+
+## Background
+
+IoLIFE appliances are built on Midea's appliance platform. Each appliance talks to its Wi-Fi
+module in small binary messages ("UART frames"). The IoLIFE cloud can pass these frames to the
+appliance and return its reply; this is the cloud **relay**.
+
+Home Assistant's built-in Midea / Toshiba Lifestyle integration (midea-local) talks to
+appliances on the local network instead. For that it needs a token and key from the cloud
+endpoint `/v1/iot/secure/getToken`. On the Toshiba IoLIFE cloud this endpoint returns error
+9999 (`内部処理でエラーが発生しました`), and the setup stops with *"Could not get a valid token
+and key from the cloud"*. This was seen on a TW-127XP4L, and a TW-127XP2R owner reported the same
+failure; see [midea-local#1145](https://github.com/midea-lan/midea-local/issues/1145).
+
+What does work is the path the IoLIFE app itself uses: the relay. These notes describe the
+relay and the byte layout of each appliance type.
+
+## What has been tested
+
+**We have tested only one appliance, a TW-127XP4L(W) drum washer-dryer, because it is the only
+one we have.** On it, status reads work over the cloud relay, and one full drying cycle was
+decoded and matched what the app showed.
+
+| type | appliance | state |
+|---|---|---|
+| 0xDB | Drum washer-dryer | tested on one machine (status reads only) |
+| 0xAC | Air conditioner | base status layout matches the hardware-tested work in [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller); not tested by us |
+| 0xBF, 0xCA, 0xDA, 0xEA, 0x51 | oven, fridge, top-load washer, rice cooker, sensor | from the app's decoder tables only; **untested** |
+
+Only **status queries** have been sent. The specs also list control messages as the app
+defines them, but none were tried, and sending them is at your own risk.
+
+If you own one of these appliances and can confirm or correct a field, please open an issue or
+a pull request.
+
+## Contents
+
+| | |
+|---|---|
+| [docs/cloud-api.md](docs/cloud-api.md) | Login, request signing, the relay, frame format, error codes |
+| [docs/washer-0xDB.md](docs/washer-0xDB.md) | Drum washer-dryer status: field guide and a real cycle |
+| [docs/how-the-specs-were-made.md](docs/how-the-specs-were-made.md) | Where the field maps come from, and their limits |
+| [specs/](specs/README.md) | Field maps for every IoLIFE device type in the app |
+| [data/](data/README.md) | Real status replies from a TW-127XP4L drying cycle, labelled with what the app showed |
+| [tools/](#tools) | Our scripts: a read-only status client, a decoder and the spec generator |
+
+## Tools
+
+All Python 3, written for this project.
+
+- `tools/iolife_status.py`: reads a drum washer's status through the cloud relay, once or every
+  minute (`WATCH_MINUTES=60`). It can only build status queries, so it cannot control the
+  appliance. Needs `pip install aiohttp pycryptodome`. It asks for your IoLIFE email and
+  password at a prompt, which keeps the password out of your shell history. **IoLIFE allows one
+  session per account**, so running it logs the phone app out; use a second household account
+  if you can.
+- `tools/decode_0xDB.py`: decodes a washer status body. Run it with no arguments to decode the
+  sample cycle in `data/`.
+- `tools/gen_specs.py`: regenerates `specs/` from decoder files you have extracted yourself
+  (see [how the specs were made](docs/how-the-specs-were-made.md)).
+
+Using the IoLIFE cloud from your own scripts is unofficial and may be against the IoLIFE terms
+of use. Use it at your own risk, and poll gently: once a minute worked fine.
+
+## Related work
+
+- [midea-lan/midea-local](https://github.com/midea-lan/midea-local): the Midea/Toshiba LAN library used by Home Assistant
+- [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller): IoLIFE cloud API notes and an AC integration
+- [monyuonyu/home-appliance-notes](https://github.com/monyuonyu/home-appliance-notes): IoLIFE notes
+- [ngoc-minh-do/toshiba-iolife](https://github.com/ngoc-minh-do/toshiba-iolife): IoLIFE AC work
+
+## License
+
+- Documentation, specs and data: [CC BY 4.0](LICENSE).
+- Code in `tools/`: [MIT](tools/LICENSE).
