@@ -51,7 +51,7 @@ a pull request.
 | [docs/washer-0xDB.md](docs/washer-0xDB.md) | Drum washer-dryer status: field guide and a real cycle |
 | [docs/how-the-specs-were-made.md](docs/how-the-specs-were-made.md) | Where the field maps come from, and their limits |
 | [specs/](specs/README.md) | Field maps for every IoLIFE device type in the app |
-| [data/](data/README.md) | Real status replies from a TW-127XP4L drying cycle, labelled with what the app showed |
+| [data/](data/README.md) | Real status replies from a TW-127XP4L: a drying cycle and a whole wash cycle |
 | [tools/](#tools) | My scripts: a read-only status client, a decoder and the spec generator |
 
 ## Tools
@@ -71,6 +71,16 @@ All Python 3, written for this project.
 
 Using the IoLIFE cloud from your own scripts is unofficial and may be against the IoLIFE terms
 of use. Use it at your own risk, and poll gently: once a minute worked fine.
+
+## Share your data
+
+I only have one appliance, so data from other owners is the best way to make these specs (and
+the Home Assistant integration) complete. If you have any IoLIFE appliance, please share some
+status readings with the
+[share appliance data](https://github.com/Greatdane/toshiba-iolife-protocol/issues/new?template=appliance-data.yml)
+issue form, ideally a whole cycle together with what the app showed. The Home Assistant
+integration records them for you in `config/toshiba_iolife_capture.csv`. Shared data is added to
+[data/](data/README.md) with credit.
 
 ## Related work
 

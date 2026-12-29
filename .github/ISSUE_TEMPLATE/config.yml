@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Home Assistant integration problems
+    url: https://github.com/Greatdane/ha-toshiba-iolife/issues
+    about: Bugs in the Home Assistant integration itself go there.

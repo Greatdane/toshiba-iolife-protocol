@@ -1,0 +1,80 @@
+name: Share appliance data
+description: Status readings from your own Toshiba IoLIFE appliance, to confirm or correct the specs
+title: "[data] <appliance type> <model>"
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing! Readings from real appliances are how the specs get confirmed, and
+        how the Home Assistant integration learns states that nobody has seen yet.
+
+        **Before you post, check that nothing private is included.** Status bytes, times, the
+        appliance type and the model number are fine. Do not post your email, password, session
+        IDs, appliance IDs, home or user IDs, or serial numbers. Anything you post here is public.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Appliance type
+      options:
+        - 0xDB drum washer / washer-dryer
+        - 0xDA top-load washer
+        - 0xAC air conditioner
+        - 0xCA refrigerator
+        - 0xBF microwave / steam oven
+        - 0xEA rice cooker
+        - 0x51 sensor
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model number
+      description: From the label on the appliance or the IoLIFE app, e.g. TW-127XP4L(W)
+      placeholder: TW-127XP4L(W)
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: pluginType (optional)
+      description: Shown in the Home Assistant integration's diagnostics download, e.g. 0xDB24
+  - type: input
+    id: source
+    attributes:
+      label: How you collected the data
+      description: e.g. Home Assistant integration capture file (version), tools/iolife_status.py
+      placeholder: ha-toshiba-iolife 0.4.0 capture file
+  - type: textarea
+    id: what
+    attributes:
+      label: What the appliance was doing
+      description: |
+        The course or program, and what the IoLIFE app or the appliance's display showed at which
+        time (e.g. "14:30 app said rinsing, 15 min left"). This is the most useful part: it ties
+        the bytes to their meaning.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: |
+        Paste the CSV rows (time, type, model, state, remaining_s, body_hex), or attach the file.
+        From Home Assistant: `config/toshiba_iolife_capture.csv`. A whole cycle is ideal.
+      render: csv
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Anything that looked wrong?
+      description: Values or states that did not match the appliance, or entities showing "other" or "unknown".
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I checked that this contains no personal details, and I agree it can be published in this repository under CC BY 4.0.
+          required: true
