@@ -31,7 +31,7 @@ TYPE_NAMES = {
     "51": "Type 0x51 (battery sensor with camera trigger; exact product unknown)",
 }
 TESTED = {
-    "DB": ("**Tested on one machine, the only one we have: a TW-127XP4L(W) (pluginType 0xDB24), "
+    "DB": ("**Tested on one machine, the only one I have: a TW-127XP4L(W) (pluginType 0xDB24), "
            "December 2026.** Status reads work over the cloud relay, and the fields that changed during "
            "one drying cycle (state b[19], stages b[18], remaining time, finish time, clock, the "
            "recalculating flag, door open) matched the app and the machine. All other fields and values "
@@ -40,8 +40,8 @@ TESTED = {
     "AC": ("The base status layout (body id `0xC0`) matches the table that "
            "[meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller) "
            "tested on a RAS-G221E8P: power b[1] bit 0, mode b[2] high nibble, fan b[3], target b[4]/2, "
-           "humidity b[10], swing b[11], indoor b[13], outdoor b[14], eco/purifier b[16]. We have not "
-           "tested an AC ourselves."),
+           "humidity b[10], swing b[11], indoor b[13], outdoor b[14], eco/purifier b[16]. I have not "
+           "tested an AC myself."),
 }
 NOTES = {
     "DB": ("- The app derives the displayed state from `processDetail` (b[19]); see the guide for the labels. "
@@ -70,7 +70,8 @@ NOTES = {
            "byte 15): `0x0280` = reply 0x8002, `0x0380` = reply 0x8003, `0x0400` = type 0x0004, "
            "`0x0A00` = type 0x000A.\n"
            "- Boolean-style tables list only the 0 value; any other value is the opposite."),
-    "51": ("- The decoder defines no status query for this type."),
+    "51": ("- Status query: body `00`, message type 0x0003. The reply carries temperature, light and "
+           "battery; their scale is not defined in the app's decoder."),
 }
 PARSE_FN = re.compile(r"ByByte|binToModel|messageByteToProperty", re.I)
 HELPER_FN = re.compile(r"messageByteToProperty\w*", re.I)
@@ -404,11 +405,11 @@ def main() -> None:
     rows = [write_type(t, a) for t, a in sorted(groups.items())]
     idx = ["# Toshiba IoLIFE appliance field maps", "",
            "Unofficial; not affiliated with Toshiba Lifestyle or Midea.", "",
-           "One page per appliance type. The tables are our own description of the data format, derived by "
+           "One page per appliance type. The tables are my own description of the data format, derived by "
            "analysing the decoders that ship with the IoLIFE Android app (see "
            "[how the specs were made](../docs/how-the-specs-were-made.md)). No Toshiba code is included.", "",
-           "**We have tested only one appliance, a TW-127XP4L drum washer-dryer, because it is the only one "
-           "we have** (see [the washer guide](../docs/washer-0xDB.md)). The AC base layout also matches "
+           "**I have tested only one appliance, a TW-127XP4L drum washer-dryer, because it is the only one "
+           "I have** (see [the washer guide](../docs/washer-0xDB.md)). The AC base layout also matches "
            "another project's hardware-tested table. Everything else is untested; corrections from owners "
            "are welcome.", "",
            "| type | appliance | app decoder versions | fields (latest) | status | spec |",

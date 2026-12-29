@@ -5,7 +5,7 @@ conditioners, fridges, ovens and rice cookers. The goal is to let Home Assistant
 tools read them.
 
 Unofficial; not affiliated with Toshiba Lifestyle or Midea. All names and trademarks belong to
-their owners. This repository contains no Toshiba code and no app files. The specs are our own
+their owners. This repository contains no Toshiba code and no app files. The specs are my own
 description of the data format, worked out by analysing the decoders inside the IoLIFE app
 ([how the specs were made](docs/how-the-specs-were-made.md)).
 
@@ -27,14 +27,14 @@ relay and the byte layout of each appliance type.
 
 ## What has been tested
 
-**We have tested only one appliance, a TW-127XP4L(W) drum washer-dryer, because it is the only
-one we have.** On it, status reads work over the cloud relay, and one full drying cycle was
+**I have tested only one appliance, a TW-127XP4L(W) drum washer-dryer, because it is the only
+one I have.** On it, status reads work over the cloud relay, and one full drying cycle was
 decoded and matched what the app showed.
 
 | type | appliance | state |
 |---|---|---|
 | 0xDB | Drum washer-dryer | tested on one machine (status reads only) |
-| 0xAC | Air conditioner | base status layout matches the hardware-tested work in [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller); not tested by us |
+| 0xAC | Air conditioner | base status layout matches the hardware-tested work in [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller); not tested by me |
 | 0xBF, 0xCA, 0xDA, 0xEA, 0x51 | oven, fridge, top-load washer, rice cooker, sensor | from the app's decoder tables only; **untested** |
 
 Only **status queries** have been sent. The specs also list control messages as the app
@@ -52,7 +52,7 @@ a pull request.
 | [docs/how-the-specs-were-made.md](docs/how-the-specs-were-made.md) | Where the field maps come from, and their limits |
 | [specs/](specs/README.md) | Field maps for every IoLIFE device type in the app |
 | [data/](data/README.md) | Real status replies from a TW-127XP4L drying cycle, labelled with what the app showed |
-| [tools/](#tools) | Our scripts: a read-only status client, a decoder and the spec generator |
+| [tools/](#tools) | My scripts: a read-only status client, a decoder and the spec generator |
 
 ## Tools
 

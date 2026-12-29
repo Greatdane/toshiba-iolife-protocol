@@ -2,7 +2,7 @@
 
 Unofficial; not affiliated with Toshiba Lifestyle or Midea.
 
-The base status layout (body id `0xC0`) matches the table that [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller) tested on a RAS-G221E8P: power b[1] bit 0, mode b[2] high nibble, fan b[3], target b[4]/2, humidity b[10], swing b[11], indoor b[13], outdoor b[14], eco/purifier b[16]. We have not tested an AC ourselves.
+The base status layout (body id `0xC0`) matches the table that [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller) tested on a RAS-G221E8P: power b[1] bit 0, mode b[2] high nibble, fan b[3], target b[4]/2, humidity b[10], swing b[11], indoor b[13], outdoor b[14], eco/purifier b[16]. I have not tested an AC myself.
 
 Derived from the app's decoder versions 24, 26, 28, 29, 30, 31, 32, 33; tables describe **version 33** (see the version table at the end).
 

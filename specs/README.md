@@ -2,9 +2,9 @@
 
 Unofficial; not affiliated with Toshiba Lifestyle or Midea.
 
-One page per appliance type. The tables are our own description of the data format, derived by analysing the decoders that ship with the IoLIFE Android app (see [how the specs were made](../docs/how-the-specs-were-made.md)). No Toshiba code is included.
+One page per appliance type. The tables are my own description of the data format, derived by analysing the decoders that ship with the IoLIFE Android app (see [how the specs were made](../docs/how-the-specs-were-made.md)). No Toshiba code is included.
 
-**We have tested only one appliance, a TW-127XP4L drum washer-dryer, because it is the only one we have** (see [the washer guide](../docs/washer-0xDB.md)). The AC base layout also matches another project's hardware-tested table. Everything else is untested; corrections from owners are welcome.
+**I have tested only one appliance, a TW-127XP4L drum washer-dryer, because it is the only one I have** (see [the washer guide](../docs/washer-0xDB.md)). The AC base layout also matches another project's hardware-tested table. Everything else is untested; corrections from owners are welcome.
 
 | type | appliance | app decoder versions | fields (latest) | status | spec |
 |---|---|---|---|---|---|

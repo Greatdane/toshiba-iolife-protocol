@@ -6,11 +6,11 @@ into bytes. These decoders ship inside the IoLIFE Android app's assets, obfuscat
 scheme midea-local already handles for Midea appliance decoder files. The Midea-style cloud
 endpoints that serve such files for other Midea apps are not available on the IoLIFE cloud.
 
-We analysed the decoders in our own copy of the app, for interoperability: so the appliances can
-be read by other software. The tables in [specs/](../specs/README.md) are our description of the
+I analysed the decoders in my own copy of the app, for interoperability: so the appliances can
+be read by other software. The tables in [specs/](../specs/README.md) are my description of the
 data format: byte positions, bit masks, formulas in a neutral notation, and value names.
 `tools/gen_specs.py` produces them from the decoder files. No decoder code is included in this
-repository, and we don't distribute the decoders or tools to unpack them.
+repository, and I don't distribute the decoders or tools to unpack them.
 
 If you have your own copy of the app, you can inspect it in the same way. Please keep the app
 files to yourself, since they are Toshiba's code, and contribute corrections as changes to the
