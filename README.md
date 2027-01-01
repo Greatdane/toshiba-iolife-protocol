@@ -28,20 +28,26 @@ relay and the byte layout of each appliance type.
 ## What has been tested
 
 **I have tested only one appliance, a TW-127XP4L(W) drum washer-dryer, because it is the only
-one I have.** On it, status reads work over the cloud relay, and one full drying cycle was
-decoded and matched what the app showed.
+one I have.** On it, status reads work over the cloud relay, and every washer state from before
+start to finished (washing, rinsing, spinning, drying, soft keep) was decoded and matched what
+the app showed.
+
+**A second model, the TW-127XP2R(W), was confirmed by another owner** (thanks,
+[@DibbleJP](https://github.com/DibbleJP)): same layout, including the paused and tub clean
+states. See [data/](data/README.md).
 
 | type | appliance | state |
 |---|---|---|
-| 0xDB | Drum washer-dryer | tested on one machine (status reads only) |
+| 0xDB | Drum washer-dryer | tested on two models: TW-127XP4L(W) and TW-127XP2R(W) (status reads only) |
 | 0xAC | Air conditioner | base status layout matches the hardware-tested work in [meitetu/Custom_Iolife_controller](https://github.com/meitetu/Custom_Iolife_controller); not tested by me |
 | 0xBF, 0xCA, 0xDA, 0xEA, 0x51 | oven, fridge, top-load washer, rice cooker, sensor | from the app's decoder tables only; **untested** |
 
 Only **status queries** have been sent. The specs also list control messages as the app
 defines them, but none were tried, and sending them is at your own risk.
 
-If you own one of these appliances and can confirm or correct a field, please open an issue or
-a pull request.
+If you own one of these appliances and can confirm or correct a field, please use the
+[share appliance data](https://github.com/Greatdane/toshiba-iolife-protocol/issues/new?template=appliance-data.yml)
+form, or open a pull request.
 
 ## Contents
 
@@ -51,7 +57,7 @@ a pull request.
 | [docs/washer-0xDB.md](docs/washer-0xDB.md) | Drum washer-dryer status: field guide and a real cycle |
 | [docs/how-the-specs-were-made.md](docs/how-the-specs-were-made.md) | Where the field maps come from, and their limits |
 | [specs/](specs/README.md) | Field maps for every IoLIFE device type in the app |
-| [data/](data/README.md) | Real status replies from a TW-127XP4L: a whole wash cycle and two drying runs |
+| [data/](data/README.md) | Real status replies: a whole wash cycle and two drying runs from a TW-127XP4L, three cycles from a TW-127XP2R |
 | [tools/](#tools) | My scripts: a read-only status client, a decoder and the spec generator |
 
 ## Tools

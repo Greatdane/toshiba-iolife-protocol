@@ -31,10 +31,11 @@ TYPE_NAMES = {
     "51": "Type 0x51 (battery sensor with camera trigger; exact product unknown)",
 }
 TESTED = {
-    "DB": ("**Tested on one machine, the only one I have: a TW-127XP4L(W) (pluginType 0xDB24), "
-           "December 2026.** Status reads work over the cloud relay, and the fields that changed during "
-           "one drying cycle (state b[19], stages b[18], remaining time, finish time, clock, the "
-           "recalculating flag, door open) matched the app and the machine. All other fields and values "
+    "DB": ("**Tested on two models: my TW-127XP4L(W) (pluginType 0xDB24) and an owner's "
+           "TW-127XP2R(W), December 2026.** Status reads work over the cloud relay, and the fields that "
+           "changed during real wash, drying and tub clean cycles (state b[19] including paused and tub "
+           "clean, stages b[18], mode, course, remaining time, finish time, clock, the recalculating "
+           "flag, door open) matched the app and the machine. All other fields and values "
            "are from the decoder tables and unconfirmed. Guide with the observed cycle: "
            "[docs/washer-0xDB.md](../docs/washer-0xDB.md)."),
     "AC": ("The base status layout (body id `0xC0`) matches the table that "
@@ -389,7 +390,7 @@ def write_type(t: str, analyses: list[tuple[int, dict]]) -> str:
     L += ["", "Field positions stay the same across versions; newer versions add fields and values and "
           "sometimes widen a bit mask. When in doubt, decode with the newest table.", ""]
     (OUT / f"{t}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    state = "tested (one machine)" if t == "DB" else "partly cross-checked" if t == "AC" else "untested"
+    state = "tested (two models)" if t == "DB" else "partly cross-checked" if t == "AC" else "untested"
     return (f"| 0x{t} | {TYPE_NAMES.get(t, '?')} | {', '.join(str(v) for v, _ in analyses)} | "
             f"{len(fields_of(latest))} | {state} | [{t}.md]({t}.md) |")
 
@@ -409,7 +410,8 @@ def main() -> None:
            "analysing the decoders that ship with the IoLIFE Android app (see "
            "[how the specs were made](../docs/how-the-specs-were-made.md)). No Toshiba code is included.", "",
            "**I have tested only one appliance, a TW-127XP4L drum washer-dryer, because it is the only one "
-           "I have** (see [the washer guide](../docs/washer-0xDB.md)). The AC base layout also matches "
+           "I have** (see [the washer guide](../docs/washer-0xDB.md)); another owner confirmed the same "
+           "layout on a TW-127XP2R. The AC base layout also matches "
            "another project's hardware-tested table. Everything else is untested; corrections from owners "
            "are welcome.", "",
            "| type | appliance | app decoder versions | fields (latest) | status | spec |",

@@ -62,8 +62,17 @@ All replies are in [data/](../data/README.md).
 | 20:34 | 11 finished | `0x00` | 0 | `01` door open | |
 | later | (no reply) | | | | washer powered itself off: error 1307 |
 
+## Observed on real machines
+
+Seen so far on a TW-127XP4L(W) and a TW-127XP2R(W) (all replies in [data/](../data/README.md)):
+before start (0), washing (1–3), rinsing (4), spinning (5), drying (16–18), soft keep (20),
+finished (7 after a wash, 11 after drying or tub clean), tub clean (33) and paused (100).
+The first reading after pressing start reports the remaining time as `EE EE EE EE` while the
+washer calculates it; treat it as unknown.
+
 ## Not yet observed
 
-Washing, rinsing and spinning, reservation (timer) start, pause, errors and the on-but-idle
-state. The layout is the same, but the values above come from one drying cycle only.
-Contributions are welcome.
+Reservation (timer) start, errors, mould protection and the on-but-idle (standby) state.
+Contributions are welcome through the
+[share appliance data](https://github.com/Greatdane/toshiba-iolife-protocol/issues/new?template=appliance-data.yml)
+form.

@@ -5,6 +5,7 @@
 | `0xDB_drying_cycle_2026-12-28.csv` | the drying part of a cycle, labelled with what the app showed |
 | `0xDB_wash_cycle_2026-12-29.csv` | a whole wash (no drying), from pressing start to finished |
 | `0xDB_drying_run_2026-12-29.csv` | a whole drying-only run, from pressing start to the door being opened |
+| `0xDB_TW-127XP2R_three_cycles_2026-12-30.csv` | a second model: standard wash (with a pause), double wash & dry, tub clean & dry. Shared by [@DibbleJP](https://github.com/DibbleJP) |
 
 ## Drying cycle, 2026-12-28
 
@@ -61,6 +62,30 @@ Sequence: drying 15:01, soft keep 17:01, finished 17:11 (door opened). Points wo
   (byte 27 bit `0x02` set for a few minutes each, around 15:42, 15:55 and 16:38), and drying
   ended at 17:01, two hours after start: about 13 minutes longer than the first estimate.
 - Byte 27 bit `0x01` (door open) is set from 17:11.
+
+## TW-127XP2R(W), three cycles, 2026-12-30
+
+Shared by [@DibbleJP](https://github.com/DibbleJP) in
+[#1](https://github.com/Greatdane/toshiba-iolife-protocol/issues/1), recorded with the Home
+Assistant integration's capture file (0.4.1): 550 status replies, one a minute, from 08:37 to
+17:58 (finished from 17:06). Same columns as the wash cycle. The owner reports that everything the integration showed
+looked right.
+
+1. **Standard wash** (course `0x01`), 08:37–09:20: washing, **paused** 08:44–08:47 (byte 19
+   `0x64`), washing, rinsing, spinning, finished (`0x07`).
+2. **Double wash & dry** (course `0x13`, auto twice wash), 09:43–13:08: washing, rinsing,
+   spinning, drying, soft keep. Stages still to come (byte 18) start at `3E` (wash, rinse,
+   spin, dry, soft keep).
+3. **Tub clean & dry** (course `0x02`, shown as `0x08` tub clean with drying when finished),
+   13:09–17:06: byte 19 is `0x21` (tub clean) throughout, with byte 18 counting down `0E` →
+   `0C` → `08`, then finished (`0x0B`).
+
+What this confirms, beyond the TW-127XP4L samples:
+
+- The TW-127XP2R(W) uses the same 47-byte status layout.
+- The **paused** (`0x64`) and **tub clean** (`0x21`) states, seen on hardware for the first time.
+- Drum washers use course codes from the wider course table (here `0x13`).
+- The `EE EE EE EE` remaining-time placeholder on the first reading after start.
 
 ## Share your own
 

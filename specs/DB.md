@@ -2,7 +2,7 @@
 
 Unofficial; not affiliated with Toshiba Lifestyle or Midea.
 
-**Tested on one machine, the only one I have: a TW-127XP4L(W) (pluginType 0xDB24), December 2026.** Status reads work over the cloud relay, and the fields that changed during one drying cycle (state b[19], stages b[18], remaining time, finish time, clock, the recalculating flag, door open) matched the app and the machine. All other fields and values are from the decoder tables and unconfirmed. Guide with the observed cycle: [docs/washer-0xDB.md](../docs/washer-0xDB.md).
+**Tested on two models: my TW-127XP4L(W) (pluginType 0xDB24) and an owner's TW-127XP2R(W), December 2026.** Status reads work over the cloud relay, and the fields that changed during real wash, drying and tub clean cycles (state b[19] including paused and tub clean, stages b[18], mode, course, remaining time, finish time, clock, the recalculating flag, door open) matched the app and the machine. All other fields and values are from the decoder tables and unconfirmed. Guide with the observed cycle: [docs/washer-0xDB.md](../docs/washer-0xDB.md).
 
 Derived from the app's decoder versions 24, 25, 26, 27, 29, 30, 33, 34; tables describe **version 34** (see the version table at the end).
 
