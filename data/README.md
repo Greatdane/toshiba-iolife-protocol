@@ -59,7 +59,7 @@ Sequence: drying 15:01, soft keep 17:01, finished 17:11 (door opened). Points wo
 - Byte 18 (stages still to come) goes `30` → `20` → `00` as drying and soft keep finish.
 - The first estimate was 6419 s (107 minutes). The washer recalculated three times
   (byte 27 bit `0x02` set for a few minutes each, around 15:42, 15:55 and 16:38), and drying
-  ended at 17:01, one hour after start.
+  ended at 17:01, two hours after start: about 13 minutes longer than the first estimate.
 - Byte 27 bit `0x01` (door open) is set from 17:11.
 
 ## Share your own
