@@ -4,6 +4,7 @@
 |---|---|
 | `0xDB_drying_cycle_2026-12-28.csv` | the drying part of a cycle, labelled with what the app showed |
 | `0xDB_wash_cycle_2026-12-29.csv` | a whole wash (no drying), from pressing start to finished |
+| `0xDB_drying_run_2026-12-29.csv` | a whole drying-only run, from pressing start to the door being opened |
 
 ## Drying cycle, 2026-12-28
 
@@ -42,6 +43,24 @@ shown yet), washing 13:59, rinsing 14:30, spinning 14:44, finished 14:50. Points
 - Byte 18 (stages still to come) goes `0E` → `0C` → `08` → `00` as wash, rinse and spin finish.
 - Before start, the remaining-time bytes already hold an estimate (5244 s), which the app does
   not show.
+
+## Drying run, 2026-12-29
+
+`0xDB_drying_run_2026-12-29.csv`: 132 status replies from the same TW-127XP4L(W), one a minute,
+for a drying-only run started right after the wash above, recorded by the Home Assistant
+integration's capture file. Same columns as the wash cycle.
+
+Sequence: drying 15:01, soft keep 17:01, finished 17:11 (door opened). Points worth noting:
+
+- The first reading after pressing start again has the remaining time `EE EE EE EE`. The
+  integration (0.4.0 onwards) showed it as unknown.
+- Byte 19 is `0x11` on that first reading, then `0x12` while drying, `0x14` in soft keep and
+  `0x0B` when finished; the wash cycle ended with `0x07` instead.
+- Byte 18 (stages still to come) goes `30` → `20` → `00` as drying and soft keep finish.
+- The first estimate was 6419 s (107 minutes). The washer recalculated three times
+  (byte 27 bit `0x02` set for a few minutes each, around 15:42, 15:55 and 16:38), and drying
+  ended at 17:01, one hour after start.
+- Byte 27 bit `0x01` (door open) is set from 17:11.
 
 ## Share your own
 

@@ -51,7 +51,7 @@ a pull request.
 | [docs/washer-0xDB.md](docs/washer-0xDB.md) | Drum washer-dryer status: field guide and a real cycle |
 | [docs/how-the-specs-were-made.md](docs/how-the-specs-were-made.md) | Where the field maps come from, and their limits |
 | [specs/](specs/README.md) | Field maps for every IoLIFE device type in the app |
-| [data/](data/README.md) | Real status replies from a TW-127XP4L: a drying cycle and a whole wash cycle |
+| [data/](data/README.md) | Real status replies from a TW-127XP4L: a whole wash cycle and two drying runs |
 | [tools/](#tools) | My scripts: a read-only status client, a decoder and the spec generator |
 
 ## Tools
